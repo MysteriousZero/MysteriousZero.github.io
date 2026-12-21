@@ -1,47 +1,29 @@
 <script lang="ts">
-  import Hero from '$lib/components/Hero.svelte';
-  import Features from '$lib/components/Features.svelte';
-  import CTA from '$lib/components/CTA.svelte';
-  import Footer from '$lib/components/Footer.svelte';
-  
-  interface Feature {
-    title: string;
-    description: string;
-    icon: string;
-  }
-  
-  const features: Feature[] = [
-    { 
-      title: "Showcase Your Work", 
-      description: "Display your projects, demos, and creative packages with style.",
-      icon: "🚀"
-    },
-    { 
-      title: "Collaborate Easily", 
-      description: "Invite team members, share ideas, and iterate quickly.",
-      icon: "🤝"
-    },
-    { 
-      title: "Documentation Hub", 
-      description: "Centralize your guides and resources for easy reference.",
-      icon: "📚"
-    },
-    { 
-      title: "Open Source Friendly", 
-      description: "Host, share, and contribute to open-source projects.",
-      icon: "💻"
-    }
-  ];
+	import Navbar from '#lib/components/Navbar.svelte';
+	import Hero from '#lib/components/Hero.svelte';
+	import Projects from '#lib/components/Projects.svelte';
+	import MindSpotlight from '#lib/components/MindSpotlight.svelte';
+	import Members from '#lib/components/Members.svelte';
+	import Principles from '#lib/components/Principles.svelte';
+	import Footer from '#lib/components/Footer.svelte';
 </script>
 
 <svelte:head>
-  <title>MysteriousZero - Building Amazing Projects</title>
-  <meta name="description" content="Building, sharing, and showcasing amazing projects for developers and organizations." />
+	<title>MysteriousZero — Open-Source Engineering Collective</title>
+	<meta
+		name="description"
+		content="MysteriousZero is an open-source engineering collective building local-first desktop tools like Mind, multi-tenant backend services like Auth-Haven, and developer software."
+	/>
 </svelte:head>
 
-<main class="min-h-screen flex flex-col bg-black text-white font-sans">
-  <Hero />
-  <Features {features} />
-  <CTA />
-  <Footer />
-</main>
+<div class="flex min-h-screen flex-col bg-[#0b0d0e] font-[family-name:var(--font-sans)] text-zinc-100">
+	<Navbar />
+	<main class="flex-1">
+		<Hero />
+		<Projects />
+		<MindSpotlight />
+		<Members />
+		<Principles />
+	</main>
+	<Footer />
+</div>

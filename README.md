@@ -1,58 +1,42 @@
-# Svelte library
+# MysteriousZero.github.io
 
-Everything you need to build a Svelte library, powered by [`sv`](https://npmjs.com/package/sv).
+Official showcase site for the **MysteriousZero** open-source engineering collective, highlighting public projects including **Mind**, **Auth-Haven**, and **todoAPI**, along with organization members.
 
-Read more about creating a library [in the docs](https://svelte.dev/docs/kit/packaging).
-
-## Creating a project
-
-If you're seeing this, you've probably already done this step. Congrats!
-
-```sh
-# create a new project in the current directory
-npx sv create
-
-# create a new project in my-app
-npx sv create my-app
-```
+Built with **SvelteKit**, **Tailwind CSS**, and **Bun**, statically prerendered for GitHub Pages.
 
 ## Developing
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+Install dependencies and start the development server with Bun:
 
 ```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+bun install
+bun run dev
 ```
 
-Everything inside `src/lib` is part of your library, everything inside `src/routes` can be used as a showcase or preview app.
+Or open it directly in a browser tab:
+
+```sh
+bun run dev -- --open
+```
+
+## Checks & Testing
+
+```sh
+bun run check
+bunx eslint .
+bun test src
+```
 
 ## Building
 
-To build your library:
+Generate the static GitHub Pages output in `build/`:
 
 ```sh
-npm pack
+bun run build
 ```
 
-To create a production version of your showcase app:
+Preview the production build locally:
 
 ```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
-
-## Publishing
-
-Go into the `package.json` and give your package the desired name through the `"name"` option. Also consider adding a `"license"` field and point it to a `LICENSE` file which you can create from a template (one popular option is the [MIT license](https://opensource.org/license/mit/)).
-
-To publish your library to [npm](https://www.npmjs.com):
-
-```sh
-npm publish
+bun run preview
 ```
