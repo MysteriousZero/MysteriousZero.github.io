@@ -1,61 +1,77 @@
 <script lang="ts">
-  const currentYear: number = new Date().getFullYear();
-  
-  interface SocialLink {
-    name: string;
-    url: string;
-    icon: string;
-  }
-  
-  const socialLinks: SocialLink[] = [
-    { name: 'GitHub', url: 'https://github.com/mysteriouszero', icon: '🐙' },
-    { name: 'Discord', url: '#', icon: '💬' },
-    { name: 'Twitter', url: '#', icon: '🐦' }
-  ];
+	const currentYear = new Date().getFullYear();
 </script>
 
-<footer class="bg-gradient-to-t from-gray-900 to-black text-gray-400 py-12 border-t border-gray-800">
-  <div class="max-w-6xl mx-auto px-6">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-      <!-- Brand -->
-      <div class="text-center md:text-left">
-        <h3 class="text-2xl font-bold text-white mb-2">MysteriousZero</h3>
-        <p class="text-sm">Building amazing projects together</p>
-      </div>
-      
-      <!-- Quick Links -->
-      <div class="text-center">
-        <h4 class="text-white font-semibold mb-3">Quick Links</h4>
-        <div class="space-y-2">
-          <a href="#features" class="block hover:text-blue-400 transition-colors duration-300 text-sm">Features</a>
-          <a href="https://github.com/mysteriouszero" target="_blank" rel="noopener noreferrer" class="block hover:text-blue-400 transition-colors duration-300 text-sm">GitHub</a>
-          <a href="https://github.com/mysteriouszero/docs" target="_blank" rel="noopener noreferrer" class="block hover:text-blue-400 transition-colors duration-300 text-sm">Documentation</a>
-        </div>
-      </div>
-      
-      <!-- Social -->
-      <div class="text-center md:text-right">
-        <h4 class="text-white font-semibold mb-3">Connect</h4>
-        <div class="flex justify-center md:justify-end gap-4">
-          {#each socialLinks as link}
-            <a 
-              href={link.url} 
-              target="_blank" 
-              rel="noopener noreferrer"
-              class="text-2xl hover:scale-110 transition-transform duration-300"
-              title={link.name}
-            >
-              {link.icon}
-            </a>
-          {/each}
-        </div>
-      </div>
-    </div>
-    
-    <!-- Bottom -->
-    <div class="text-center pt-8 border-t border-gray-800">
-      <p class="text-sm">&copy; {currentYear} MysteriousZero. All rights reserved.</p>
-      <p class="text-xs mt-2">Explore more about our work and resources.</p>
-    </div>
-  </div>
+<footer class="border-t border-white/[0.08] bg-[#090b0c] py-12 text-zinc-400">
+	<div class="mx-auto max-w-6xl px-4 sm:px-6">
+		<div class="flex flex-col justify-between gap-8 md:flex-row md:items-center">
+			<div>
+				<div class="flex items-center gap-2.5">
+					<span
+						class="font-[family-name:var(--font-display)] text-lg font-bold tracking-tight text-white"
+					>
+						MysteriousZero
+					</span>
+					<span
+						class="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 font-[family-name:var(--font-mono)] text-[11px] text-zinc-400"
+					>
+						Open Source
+					</span>
+				</div>
+				<p class="mt-2 text-xs text-zinc-500">
+					Engineering systems tools, backend infrastructure, and local-first software.
+				</p>
+			</div>
+
+			<div class="flex flex-wrap gap-x-6 gap-y-2 text-xs">
+				<a
+					href="https://github.com/MysteriousZero"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="transition-colors hover:text-emerald-400"
+				>
+					GitHub Org
+				</a>
+				<a
+					href="https://github.com/MysteriousZero/Mind"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="transition-colors hover:text-emerald-400"
+				>
+					Mind
+				</a>
+				<a
+					href="https://github.com/MysteriousZero/Auth-Haven"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="transition-colors hover:text-emerald-400"
+				>
+					Auth-Haven
+				</a>
+				<a
+					href="https://github.com/MysteriousZero/todoAPI"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="transition-colors hover:text-emerald-400"
+				>
+					todoAPI
+				</a>
+				<a
+					href="https://github.com/MysteriousZero/Mind/wiki"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="transition-colors hover:text-emerald-400"
+				>
+					Mind Wiki
+				</a>
+			</div>
+		</div>
+
+		<div
+			class="mt-8 flex flex-col justify-between gap-2 border-t border-white/[0.06] pt-6 text-[11px] text-zinc-600 sm:flex-row"
+		>
+			<p>&copy; {currentYear} MysteriousZero. Built with SvelteKit &amp; Tailwind CSS.</p>
+			<p class="font-[family-name:var(--font-mono)]">Rust · Go · Java · Svelte</p>
+		</div>
+	</div>
 </footer>
